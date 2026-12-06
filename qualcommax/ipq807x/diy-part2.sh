@@ -35,6 +35,8 @@ cp -R package/utils/mhz ../package/
 cp -R package/utils/px5g-openssl ../package/
 cp "target/linux/generic/hack-6.18/312-arm64-cpuinfo-Add-model-name-in-proc-cpuinfo-for-64bit-ta.patch" \
 "../target/linux/generic/hack-6.18/312-arm64-cpuinfo-Add-model-name-in-proc-cpuinfo-for-64bit-ta.patch"
+cp "target/linux/generic/hack-6.18/312-arm64-cpuinfo-Add-model-name-in-proc-cpuinfo-for-64bit-ta.patch" \
+"../target/linux/generic/hack-7.3/312-arm64-cpuinfo-Add-model-name-in-proc-cpuinfo-for-64bit-ta.patch"
 cd ..
 
 # use 3-party mosdns
