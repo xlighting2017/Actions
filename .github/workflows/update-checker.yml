@@ -15,7 +15,8 @@ name: Update Checker
 on:
   workflow_dispatch:
   schedule:
-    - cron: 11 17 * * 2,6
+    - cron: 0 20 * * 2,6
+      timezone: Asia/Singapore
 
 jobs:
   check:
