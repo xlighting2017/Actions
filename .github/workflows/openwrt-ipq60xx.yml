@@ -28,6 +28,7 @@ on:
             - "https://github.com/VIKINGYFY/immortalwrt"
             - "https://github.com/laipeng668/immortalwrt"
             - "https://github.com/laipeng668/LibWrt"
+            - "https://github.com/xlighting2017/openwrt-ppe-nss"
         branch:
           description: "Select REPO Branch"
           required: false
@@ -37,6 +38,7 @@ on:
             - "main"
             - "openwrt-25.12"
             - "25.12-nss"
+            - "add-more-ipq60xx"
 
 
 env:
