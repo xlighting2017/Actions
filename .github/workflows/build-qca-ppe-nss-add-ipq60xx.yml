@@ -13,8 +13,8 @@
 name: Build QCA PPE-NSS(My fork)
 
 on:
-  # repository_dispatch:
-  #   types: [Source_Code_Update_JuliusBairaktaris]
+  repository_dispatch:
+    types: [Source_Code_Update_xlighting2017]
   workflow_dispatch:
   #  schedule:
   #    - cron: 11 22 * * 5
@@ -51,7 +51,7 @@ jobs:
       - name: Setup Env (on repository_dispatch)
         if:  github.event_name == 'repository_dispatch'
         run: |
-          echo "device_input=all" >> "$GITHUB_ENV"
+          echo "device_input=ipq60xx-fork" >> "$GITHUB_ENV"
       
       - name: Setup Env (on workflow_dispatch)
         if:  github.event_name == 'workflow_dispatch'
@@ -60,14 +60,7 @@ jobs:
 
       - id: generate-matrix
         run: |
-          case ${{ env.device_input }} in
-            "all")
-              echo "device=$(echo '"ipq807x,ipq60xx"' | jq -c '. | split(",") | map(if type=="string" then gsub("^\\s+|\\s+$";"") else . end)')" >> $GITHUB_OUTPUT
-              ;;
-            *)
-              echo "device=$(echo '"${{ env.device_input }}"' | jq -c '. | split(",") | map(if type=="string" then gsub("^\\s+|\\s+$";"") else . end)')" >> $GITHUB_OUTPUT
-              ;;
-          esac
+          echo "device=$(echo '"${{ env.device_input }}"' | jq -c '. | split(",") | map(if type=="string" then gsub("^\\s+|\\s+$";"") else . end)')" >> $GITHUB_OUTPUT
           echo "variant=$(echo '"${{ env.VARIANT }}"' | jq -c '. | split(",") | map(if type=="string" then gsub("^\\s+|\\s+$";"") else . end)')" >> $GITHUB_OUTPUT
 
   build:
