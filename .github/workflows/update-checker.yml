@@ -28,6 +28,7 @@ jobs:
         REPO_NAME: [immortalwrt]
         REPO_PROJECT: [immortalwrt]
         REPO_BRANCH: [master]
+        REPO_DELAY: [0]  # delay befor sending the repository-dispatch event, in minutes.
         include:
         #  - REPO_NAME: qosmio
         #    REPO_PROJECT: openwrt-ipq
@@ -41,12 +42,15 @@ jobs:
           - REPO_NAME: JuliusBairaktaris
             REPO_PROJECT: openwrt-ppe-nss
             REPO_BRANCH: ppe-nss
+            REPO_DELAY: 30
         #  - REPO_NAME: JuliusBairaktaris
         #    REPO_PROJECT: openwrt-ppe-nss
         #    REPO_BRANCH: ppe-wifi-offload
+        #    REPO_DELAY: 60
           - REPO_NAME: xlighting2017
             REPO_PROJECT: openwrt-ppe-nss
             REPO_BRANCH: add-more-ipq60xx
+            REPO_DELAY: 90
     steps:
 
     - name: Get Commit Hash
@@ -66,6 +70,11 @@ jobs:
       if: steps.cacheHash.outputs.cache-hit != 'true'
       run: |
         echo ${{ steps.getHash.outputs.commitHash }} | tee .commitHash.${{ matrix.REPO_NAME }}
+        
+    - name: Stagger execution
+      if: steps.cacheHash.outputs.cache-hit != 'true'
+      run: |
+        sleep $(( ${{ matrix.REPO_DELAY }} * 60 ))
 
     - name: Trigger build
       if: steps.cacheHash.outputs.cache-hit != 'true'
