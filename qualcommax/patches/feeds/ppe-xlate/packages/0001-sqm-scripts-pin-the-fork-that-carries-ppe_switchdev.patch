@@ -22,7 +22,7 @@ Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 -PKG_SOURCE_VERSION:=77cf89e82ced9b215cc02f64fd471f5278b7d031
 -PKG_VERSION:=1.8.0
 +PKG_SOURCE_VERSION:=0ab22384f78ebb14e8467878e7fd7ef3b1e79be1
-+PKG_VERSION:=1.8.0_ppe_switchdev
++PKG_VERSION:=1.8.0~$(call version_abbrev,$(PKG_SOURCE_VERSION))
  PKG_RELEASE:=1
  
  PKG_SOURCE_PROTO:=git

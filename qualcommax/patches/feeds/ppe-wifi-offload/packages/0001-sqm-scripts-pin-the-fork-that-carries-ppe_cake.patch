@@ -22,7 +22,7 @@ Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 -PKG_SOURCE_VERSION:=77cf89e82ced9b215cc02f64fd471f5278b7d031
 -PKG_VERSION:=1.8.0
 +PKG_SOURCE_VERSION:=faa2961f8b669ade34c983e8c38d10f6818ca335
-+PKG_VERSION:=1.8.0_ppe_cake
++PKG_VERSION:=1.8.0~$(call version_abbrev,$(PKG_SOURCE_VERSION))
  PKG_RELEASE:=1
  
  PKG_SOURCE_PROTO:=git
