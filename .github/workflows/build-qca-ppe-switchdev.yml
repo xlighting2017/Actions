@@ -10,7 +10,7 @@
 # See /LICENSE for more information.
 #
 
-name: Build QCA PPE-XLATE
+name: Build QCA PPE-SWITCHDEV
 
 on:
   repository_dispatch:
@@ -31,9 +31,9 @@ on:
 
 env:
   REPO_URL: JuliusBairaktaris/openwrt-ppe-nss
-  REPO_BRANCH: ppe-xlate-testing
+  REPO_BRANCH: ppe-switchdev-testing
   DIY_P2_SH: diy-part2.sh
-  VARIANT: ppe-xlate
+  VARIANT: ppe-switchdev
   UPLOAD_BIN_DIR: false
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
@@ -261,7 +261,7 @@ jobs:
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
       with:
-        delete_workflow_pattern: PPE-XLATE
+        delete_workflow_pattern: PPE-SWITCHDEV
         retain_days: 3
         keep_minimum_runs: 2
 
